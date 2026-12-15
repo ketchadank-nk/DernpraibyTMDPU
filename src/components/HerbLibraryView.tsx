@@ -145,7 +145,7 @@ export const HerbLibraryView: React.FC<HerbLibraryViewProps> = ({
       </div>
 
       {/* Interactive Category Filter Bar */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
@@ -182,7 +182,7 @@ export const HerbLibraryView: React.FC<HerbLibraryViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {filteredHerbs.map((herb) => {
             const isOffline = savedOfflineIds.includes(herb.id);
             return (
@@ -190,9 +190,9 @@ export const HerbLibraryView: React.FC<HerbLibraryViewProps> = ({
                 key={herb.id}
                 type="button"
                 onClick={() => onSelectHerb(herb)}
-                className="group text-left bg-white rounded-2xl border border-[#DEDBD0] hover:border-[#7A9E7E] overflow-hidden flex flex-col transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#1E3F20]"
+                className="group text-left bg-white rounded-2xl border border-[#DEDBD0] hover:border-[#7A9E7E] overflow-hidden flex flex-row sm:flex-col transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#1E3F20] min-h-[120px]"
               >
-                <div className="aspect-[4/3] w-full bg-[#ECEAE2] overflow-hidden relative">
+                <div className="w-28 sm:w-full shrink-0 aspect-square sm:aspect-[4/3] bg-[#ECEAE2] overflow-hidden relative">
                   <BotanicalVisual
                     imageUrl={herb.imageUrl}
                     alt={`${herb.thaiName} (${herb.scientificName})`}
@@ -203,9 +203,9 @@ export const HerbLibraryView: React.FC<HerbLibraryViewProps> = ({
                   />
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col">
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col min-w-0">
                   {/* Unboxed zero-pill metadata line */}
-                  <div className="text-xs text-[#526454] flex items-center justify-between gap-2">
+                  <div className="text-[11px] sm:text-xs text-[#526454] flex items-center justify-between gap-2">
                     <span className="truncate">
                       {herb.category} · {herb.rarity}
                     </span>
@@ -214,19 +214,19 @@ export const HerbLibraryView: React.FC<HerbLibraryViewProps> = ({
                     )}
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#142616] mt-1.5 group-hover:text-[#1E3F20] transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-[#142616] mt-1 group-hover:text-[#1E3F20] transition-colors truncate">
                     {herb.thaiName}{' '}
-                    <span className="text-sm font-normal text-[#526454]">
+                    <span className="text-xs sm:text-sm font-normal text-[#526454]">
                       ({herb.englishName})
                     </span>
                   </h3>
 
-                  <p className="font-scientific italic text-xs text-[#526454] mt-0.5">
+                  <p className="font-scientific italic text-xs text-[#526454] mt-0.5 truncate">
                     {herb.scientificName}
                   </p>
 
                   {/* Dynamic 2-mode snippet */}
-                  <div className="mt-3 pt-3 border-t border-[#ECEAE2] text-xs md:text-sm text-[#142616]/90 line-clamp-2 leading-relaxed">
+                  <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-[#ECEAE2] text-xs md:text-sm text-[#142616]/90 line-clamp-2 leading-relaxed">
                     {previewMode === 'general' ? (
                       <>
                         <span className="font-semibold text-[#1E3F20]">ในป่า: </span>
@@ -242,7 +242,7 @@ export const HerbLibraryView: React.FC<HerbLibraryViewProps> = ({
                     )}
                   </div>
 
-                  <div className="mt-auto pt-3 flex items-center justify-between text-xs font-medium text-[#1E3F20]">
+                  <div className="mt-auto pt-2 sm:pt-3 flex items-center justify-between text-xs font-medium text-[#1E3F20]">
                     <span>เปิดดู 2 โหมด</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </div>

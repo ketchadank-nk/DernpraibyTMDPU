@@ -208,18 +208,18 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#142616] flex flex-col">
+    <div className="min-h-[100dvh] bg-[#F7F6F2] text-[#142616] flex flex-col overflow-x-hidden">
       {/* Top Bar Contract: 3 zones (1-line Brand Wordmark — 5 single-line nav links — 1 primary CTA) */}
-      <header className="sticky top-0 z-30 h-14 md:h-16 bg-[#F7F6F2]/95 backdrop-blur-md border-b border-[#DEDBD0]">
-        <div className="max-w-6xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 h-12 md:h-16 bg-[#F7F6F2]/95 backdrop-blur-md border-b border-[#DEDBD0]">
+        <div className="max-w-6xl mx-auto h-full px-3.5 md:px-6 flex items-center justify-between gap-3 md:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('explore')}
-            className="flex items-center gap-2.5 text-[#1E3F20] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1E3F20] rounded-lg"
+            className="min-h-[44px] flex items-center gap-2 text-[#1E3F20] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1E3F20] rounded-lg"
           >
-            <DernPraiLogo size={28} />
-            <span className="text-lg font-bold tracking-tight">เดินไพร</span>
+            <DernPraiLogo size={26} />
+            <span className="text-base md:text-lg font-bold tracking-tight">เดินไพร</span>
           </button>
 
           {/* Zone 2: 5 concise single-line navigation links (Desktop) */}
@@ -254,27 +254,27 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleOpenJournalWithHerb(null)}
-              className="min-h-[40px] px-3.5 md:px-4 py-2 rounded-xl bg-[#D9822B] hover:bg-[#C17121] text-white text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[38px] md:min-h-[40px] px-3 md:px-4 py-1.5 md:py-2 rounded-xl bg-[#D9822B] hover:bg-[#C17121] active:scale-[0.98] text-white text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
-              <span>บันทึกการสำรวจ</span>
+              <span className="sm:hidden">บันทึก</span>
+              <span className="hidden sm:inline">บันทึกการสำรวจ</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Real offline network indicator (only shown when actually offline) */}
-      {isOffline && (
-        <div className="bg-[#1E3F20] text-[#F7F6F2] text-xs py-2 px-4 text-center flex items-center justify-center gap-2">
-          <WifiOff className="w-3.5 h-3.5 text-[#D9822B]" />
-          <span>
-            กำลังใช้งานโหมดออฟไลน์ — ข้อมูลสมุนไพร ({savedOfflineIds.length} ชนิด) และสมุดบันทึกในเครื่องพร้อมใช้งาน
-          </span>
-        </div>
-      )}
-
       {/* Main Content Canvas */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-6 md:py-8 pb-24 md:pb-12">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3.5 md:px-6 pt-4 pb-24 md:py-8 md:pb-12">
+        {/* Real offline network indicator (inline inside main so sticky cap stays <=15%) */}
+        {isOffline && (
+          <div className="mb-4 rounded-xl bg-[#1E3F20] text-[#F7F6F2] text-xs py-2.5 px-3.5 flex items-center gap-2">
+            <WifiOff className="w-4 h-4 text-[#D9822B] shrink-0" />
+            <span>
+              กำลังใช้งานโหมดออฟไลน์ — ข้อมูลสมุนไพร ({savedOfflineIds.length} ชนิด) และสมุดบันทึกในเครื่องพร้อมใช้งาน
+            </span>
+          </div>
+        )}
         {activeTab === 'explore' && (
           <ExploreHomeView
             herbs={HERBS_DATA}
@@ -346,33 +346,35 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Tab Bar (Fixed thumb zone, compact h-16) */}
+      {/* Mobile Bottom Tab Bar (Fixed thumb zone, compact h-14 + safe-area inset) */}
       <nav
         aria-label="แถบนำทางมือถือ"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-white/95 backdrop-blur-md border-t border-[#DEDBD0] grid grid-cols-5 items-center"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#DEDBD0] pb-safe"
       >
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setActiveTab(item.id);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`h-full flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                active ? 'text-[#1E3F20]' : 'text-[#526454]'
-              }`}
-            >
-              <Icon className={`w-5 h-5 ${active ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
-              <span className={`text-[10px] tracking-tight ${active ? 'font-bold' : 'font-medium'}`}>
-                {item.mobileLabel}
-              </span>
-            </button>
-          );
-        })}
+        <div className="h-14 grid grid-cols-5 items-center">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                  active ? 'text-[#1E3F20]' : 'text-[#526454]'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${active ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
+                <span className={`text-[10px] tracking-tight whitespace-nowrap ${active ? 'font-bold' : 'font-medium'}`}>
+                  {item.mobileLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {/* Wireframe 1: Herb Detail Screen (2-Mode) */}

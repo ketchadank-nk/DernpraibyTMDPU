@@ -76,7 +76,7 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
             />
           </div>
 
-          <div className="lg:col-span-6 flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div className="lg:col-span-6 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
             {DIFFICULTIES.map((d) => (
               <button
                 key={d}
@@ -94,7 +94,7 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
           {REGIONS.map((r) => (
             <button
               key={r}
@@ -162,8 +162,8 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
                   <span>{trail.parkName}</span>
                 </p>
 
-                {/* Tabular Key Metrics Grid */}
-                <div className="mt-4 grid grid-cols-4 gap-2 py-3 border-y border-[#ECEAE2]">
+                {/* Tabular Key Metrics Grid (2x2 on 9:16 mobile, 4-col on sm+) */}
+                <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-[#ECEAE2]">
                   <div>
                     <p className="text-[11px] text-[#526454]">ระยะทาง</p>
                     <p className="font-mono tabular-nums text-sm md:text-base font-semibold text-[#142616] mt-0.5">

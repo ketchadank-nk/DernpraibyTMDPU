@@ -72,7 +72,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
         {/* Column 1: Budget Calculator */}
         <section
           aria-label="ระบบคำนวณงบประมาณทริปเดินป่า"
-          className="lg:col-span-5 bg-white rounded-2xl border border-[#DEDBD0] p-5 md:p-6 space-y-5"
+          className="lg:col-span-5 bg-white rounded-2xl border border-[#DEDBD0] p-4 md:p-6 space-y-5"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -116,7 +116,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                     onChangeBudget({ ...budget, people: Math.max(1, budget.people - 1) })
                   }
                   aria-label="ลดจำนวนคน"
-                  className="w-9 h-9 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
                 >
                   -
                 </button>
@@ -127,7 +127,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                   type="button"
                   onClick={() => onChangeBudget({ ...budget, people: budget.people + 1 })}
                   aria-label="เพิ่มจำนวนคน"
-                  className="w-9 h-9 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
                 >
                   +
                 </button>
@@ -144,7 +144,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                   type="button"
                   onClick={() => onChangeBudget({ ...budget, days: Math.max(1, budget.days - 1) })}
                   aria-label="ลดจำนวนวัน"
-                  className="w-9 h-9 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
                 >
                   -
                 </button>
@@ -155,7 +155,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                   type="button"
                   onClick={() => onChangeBudget({ ...budget, days: budget.days + 1 })}
                   aria-label="เพิ่มจำนวนวัน"
-                  className="w-9 h-9 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DEDBD0] font-bold text-[#142616] hover:bg-[#ECEAE2]"
                 >
                   +
                 </button>
@@ -177,12 +177,13 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               <input
                 id="budget-entry"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 value={budget.entryFeePerPerson}
                 onChange={(e) =>
                   onChangeBudget({ ...budget, entryFeePerPerson: Math.max(0, Number(e.target.value)) })
                 }
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
               />
             </div>
 
@@ -193,13 +194,14 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               <input
                 id="budget-transport"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 step={50}
                 value={budget.transportTotal}
                 onChange={(e) =>
                   onChangeBudget({ ...budget, transportTotal: Math.max(0, Number(e.target.value)) })
                 }
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
               />
             </div>
 
@@ -215,6 +217,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
               <input
                 id="budget-food"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 step={50}
                 value={budget.foodPerPersonPerDay}
@@ -224,7 +227,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                     foodPerPersonPerDay: Math.max(0, Number(e.target.value)),
                   })
                 }
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
               />
             </div>
 
@@ -236,6 +239,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                 <input
                   id="budget-guide"
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   step={50}
                   value={budget.guideOrPorterTotal}
@@ -245,7 +249,7 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                       guideOrPorterTotal: Math.max(0, Number(e.target.value)),
                     })
                   }
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
                 />
               </div>
               <div>
@@ -255,13 +259,14 @@ export const PlannerView: React.FC<PlannerViewProps> = ({
                 <input
                   id="budget-misc"
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   step={50}
                   value={budget.miscTotal}
                   onChange={(e) =>
                     onChangeBudget({ ...budget, miscTotal: Math.max(0, Number(e.target.value)) })
                   }
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F7F6F2] border border-[#DEDBD0] font-mono tabular-nums text-sm text-[#142616]"
                 />
               </div>
             </div>

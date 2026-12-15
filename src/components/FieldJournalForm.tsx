@@ -169,32 +169,32 @@ export const FieldJournalForm: React.FC<FieldJournalFormProps> = ({
     >
       <form
         onSubmit={handleSubmit}
-        className="bg-[#F7F6F2] w-full h-full md:h-auto md:max-h-[92vh] md:max-w-2xl md:rounded-2xl border border-[#DEDBD0] flex flex-col overflow-hidden shadow-2xl"
+        className="bg-[#F7F6F2] w-full h-[100dvh] md:h-auto md:max-h-[92vh] md:max-w-2xl md:rounded-2xl border-0 md:border md:border-[#DEDBD0] flex flex-col overflow-hidden shadow-2xl"
       >
         {/* Top App Bar matching Wireframe 2: [ยกเลิก] เดินไพร: บันทึกการสำรวจ [บันทึก] */}
-        <header className="h-14 shrink-0 px-3 md:px-5 bg-white border-b border-[#DEDBD0] flex items-center justify-between gap-3">
+        <header className="h-12 md:h-14 shrink-0 px-2.5 md:px-5 bg-white border-b border-[#DEDBD0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[44px] px-3 text-sm font-medium text-[#526454] hover:text-[#142616] hover:bg-[#F7F6F2] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-2.5 text-sm font-medium text-[#526454] hover:text-[#142616] hover:bg-[#F7F6F2] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             ยกเลิก
           </button>
 
           <h2 className="text-sm md:text-base font-semibold text-[#142616] truncate">
-            เดินไพร: บันทึกการสำรวจ
+            บันทึกการสำรวจ
           </h2>
 
           <button
             type="submit"
-            className="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#D9822B] hover:bg-[#C17121] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[38px] px-4 py-1.5 rounded-lg bg-[#D9822B] hover:bg-[#C17121] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             บันทึก
           </button>
         </header>
 
         {/* Scrollable Form Body */}
-        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto p-3.5 md:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] space-y-4 md:space-y-5">
           {errorMsg && (
             <div className="p-3 rounded-xl bg-[#D9822B]/15 border border-[#D9822B]/40 text-sm text-[#6E3B08]">
               {errorMsg}
@@ -418,32 +418,35 @@ export const FieldJournalForm: React.FC<FieldJournalFormProps> = ({
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <div>
                 <label className="block text-[11px] text-[#526454] mb-1">ละติจูด (° N)</label>
                 <input
                   type="text"
+                  inputMode="decimal"
                   value={gpsLat}
                   onChange={(e) => setGpsLat(e.target.value)}
-                  className="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#DEDBD0] font-mono text-xs md:text-sm tabular-nums text-[#142616]"
+                  className="w-full min-h-[44px] px-3 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#DEDBD0] font-mono text-xs md:text-sm tabular-nums text-[#142616]"
                 />
               </div>
               <div>
                 <label className="block text-[11px] text-[#526454] mb-1">ลองจิจูด (° E)</label>
                 <input
                   type="text"
+                  inputMode="decimal"
                   value={gpsLng}
                   onChange={(e) => setGpsLng(e.target.value)}
-                  className="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#DEDBD0] font-mono text-xs md:text-sm tabular-nums text-[#142616]"
+                  className="w-full min-h-[44px] px-3 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#DEDBD0] font-mono text-xs md:text-sm tabular-nums text-[#142616]"
                 />
               </div>
-              <div>
+              <div className="col-span-2 sm:col-span-1">
                 <label className="block text-[11px] text-[#526454] mb-1">ความสูง (ม.รทก.)</label>
                 <input
                   type="number"
+                  inputMode="numeric"
                   value={altitudeM}
                   onChange={(e) => setAltitudeM(e.target.value)}
-                  className="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#DEDBD0] font-mono text-xs md:text-sm tabular-nums text-[#142616]"
+                  className="w-full min-h-[44px] px-3 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#DEDBD0] font-mono text-xs md:text-sm tabular-nums text-[#142616]"
                 />
               </div>
             </div>

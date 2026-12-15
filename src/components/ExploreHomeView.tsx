@@ -41,28 +41,28 @@ export const ExploreHomeView: React.FC<ExploreHomeViewProps> = ({
   const featuredTrails = trails.slice(0, 3);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-7 md:space-y-10">
       {/* 2-Column Hero Split (items-stretch for equal column height on desktop) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-6 bg-white rounded-2xl border border-[#DEDBD0] p-6 md:p-8 flex flex-col justify-between">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-stretch">
+        <div className="lg:col-span-6 bg-white rounded-2xl border border-[#DEDBD0] p-4 md:p-8 flex flex-col justify-between">
           <div>
             <p className="text-xs font-semibold text-[#1E3F20] tracking-wide">
               เดินป่า · เดินยา · บันทึกภาคสนาม
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold text-[#142616] mt-2 leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#142616] mt-1.5 leading-tight">
               คู่มือเดินป่าและศึกษาสมุนไพรไทยสำหรับนักเดินทาง
             </h1>
-            <p className="mt-4 text-sm md:text-base text-[#526454] leading-relaxed max-w-xl">
+            <p className="mt-2.5 md:mt-4 text-sm md:text-base text-[#526454] leading-relaxed max-w-xl">
               ผสานความน่าเชื่อถือทางวิชาการเภสัชกรรมแผนไทยเข้ากับเครื่องมือเดินป่าที่ใช้งานง่ายกลางธรรมชาติ
               เปิดดูข้อมูลสมุนไพรได้ 2 โหมดแบบออฟไลน์ พร้อมบันทึกพิกัด GPS และคำนวณงบทริปในที่เดียว
             </p>
           </div>
 
-          <div className="mt-7 pt-5 border-t border-[#ECEAE2] flex flex-wrap items-center gap-3">
+          <div className="mt-5 md:mt-7 pt-4 md:pt-5 border-t border-[#ECEAE2] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => onNavigate('herbs')}
-              className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#1E3F20] hover:bg-[#142616] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#1E3F20] hover:bg-[#142616] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
             >
               <BookOpen className="w-4 h-4" />
               <span>สำรวจคลังสมุนไพร 2 โหมด</span>
@@ -72,7 +72,7 @@ export const ExploreHomeView: React.FC<ExploreHomeViewProps> = ({
             <button
               type="button"
               onClick={onOpenNewJournal}
-              className="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#F7F6F2] hover:bg-[#ECEAE2] border border-[#DEDBD0] text-[#142616] text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F7F6F2] hover:bg-[#ECEAE2] border border-[#DEDBD0] text-[#142616] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
             >
               <Plus className="w-4 h-4 text-[#D9822B]" />
               <span>บันทึกการสำรวจ</span>
@@ -80,7 +80,7 @@ export const ExploreHomeView: React.FC<ExploreHomeViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-[#DEDBD0] min-h-[260px] lg:min-h-0 bg-[#ECEAE2]">
+        <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-[#DEDBD0] aspect-[16/10] lg:aspect-auto bg-[#ECEAE2]">
           <img
             src="/src/assets/images/hero_thai_forest_trail_1797307638978.jpg"
             alt="เส้นทางเดินป่าในผืนป่าดิบเขาของประเทศไทยยามเช้า"
@@ -171,15 +171,15 @@ export const ExploreHomeView: React.FC<ExploreHomeViewProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {featuredHerbs.map((herb) => (
             <button
               key={herb.id}
               type="button"
               onClick={() => onSelectHerb(herb)}
-              className="group text-left bg-white rounded-2xl border border-[#DEDBD0] hover:border-[#7A9E7E] overflow-hidden flex flex-col transition-all"
+              className="group text-left bg-white rounded-2xl border border-[#DEDBD0] hover:border-[#7A9E7E] overflow-hidden flex flex-row sm:flex-col transition-all min-h-[108px]"
             >
-              <div className="aspect-[4/3] w-full bg-[#ECEAE2] overflow-hidden">
+              <div className="w-28 sm:w-full shrink-0 aspect-square sm:aspect-[4/3] bg-[#ECEAE2] overflow-hidden">
                 <BotanicalVisual
                   imageUrl={herb.imageUrl}
                   alt={herb.thaiName}
@@ -189,13 +189,15 @@ export const ExploreHomeView: React.FC<ExploreHomeViewProps> = ({
                   className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200"
                 />
               </div>
-              <div className="p-4 flex-1 flex flex-col">
+              <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-center sm:justify-start min-w-0">
                 <p className="text-[11px] text-[#526454] truncate">{herb.category}</p>
-                <h3 className="text-base font-bold text-[#142616] mt-1">{herb.thaiName}</h3>
-                <p className="font-scientific italic text-xs text-[#526454]">
+                <h3 className="text-base font-bold text-[#142616] mt-0.5 sm:mt-1 truncate">
+                  {herb.thaiName}
+                </h3>
+                <p className="font-scientific italic text-xs text-[#526454] truncate">
                   {herb.scientificName}
                 </p>
-                <p className="mt-2.5 text-xs text-[#142616]/85 line-clamp-2 leading-relaxed">
+                <p className="mt-1.5 sm:mt-2.5 text-xs text-[#142616]/85 line-clamp-2 leading-relaxed">
                   {herb.generalMode.trailUse}
                 </p>
               </div>

@@ -65,27 +65,27 @@ export const HerbDetailModal: React.FC<HerbDetailModalProps> = ({
       aria-modal="true"
       aria-label={`ข้อมูลสมุนไพร ${herb.thaiName}`}
     >
-      <div className="bg-[#F7F6F2] w-full h-full md:h-auto md:max-h-[92vh] md:max-w-3xl md:rounded-2xl border border-[#DEDBD0] flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-[#F7F6F2] w-full h-[100dvh] md:h-auto md:max-h-[92vh] md:max-w-3xl md:rounded-2xl border-0 md:border md:border-[#DEDBD0] flex flex-col overflow-hidden shadow-2xl">
         {/* Top App Bar matching Wireframe 1: [< กลับ]  เดินไพร: ข้อมูลสมุนไพร  [ดาวน์โหลด] */}
-        <header className="h-14 shrink-0 px-3 md:px-5 bg-[#F7F6F2]/95 border-b border-[#DEDBD0] flex items-center justify-between gap-3">
+        <header className="h-12 md:h-14 shrink-0 px-2.5 md:px-5 bg-[#F7F6F2]/95 border-b border-[#DEDBD0] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-2.5 flex items-center gap-1.5 text-sm font-medium text-[#1E3F20] hover:bg-[#ECEAE2] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-2 flex items-center gap-1 text-sm font-medium text-[#1E3F20] hover:bg-[#ECEAE2] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <ChevronLeft className="w-5 h-5" />
             <span>กลับ</span>
           </button>
 
           <h2 className="text-sm md:text-base font-semibold text-[#142616] truncate">
-            เดินไพร: ข้อมูลสมุนไพร
+            ข้อมูลสมุนไพร
           </h2>
 
           <button
             type="button"
             onClick={() => onToggleOffline(herb.id)}
             aria-pressed={isSavedOffline}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 border ${
+            className={`min-h-[38px] px-2.5 md:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 border ${
               isSavedOffline
                 ? 'bg-[#1E3F20] text-[#F7F6F2] border-[#1E3F20]'
                 : 'bg-white text-[#1E3F20] border-[#DEDBD0] hover:bg-[#ECEAE2]'
@@ -93,23 +93,23 @@ export const HerbDetailModal: React.FC<HerbDetailModalProps> = ({
           >
             {isSavedOffline ? (
               <>
-                <Check className="w-4 h-4" />
-                <span>เก็บออฟไลน์แล้ว</span>
+                <Check className="w-3.5 h-3.5" />
+                <span>ออฟไลน์แล้ว</span>
               </>
             ) : (
               <>
-                <Download className="w-4 h-4" />
-                <span>บันทึกออฟไลน์</span>
+                <Download className="w-3.5 h-3.5" />
+                <span>ดาวน์โหลด</span>
               </>
             )}
           </button>
         </header>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto pb-24 md:pb-6">
+        <div className="flex-1 overflow-y-auto pb-6">
           {/* Swipeable Photo / Specimen Gallery */}
           <div
-            className="relative bg-[#ECEAE2] aspect-[4/3] md:aspect-[16/9] w-full overflow-hidden select-none"
+            className="relative bg-[#ECEAE2] aspect-[16/10] md:aspect-[16/9] w-full overflow-hidden select-none"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -326,7 +326,7 @@ export const HerbDetailModal: React.FC<HerbDetailModalProps> = ({
         </div>
 
         {/* Bottom Primary CTA matching Wireframe 1: [ + บันทึกว่าพบสมุนไพรชนิดนี้ ] */}
-        <div className="shrink-0 p-4 bg-white border-t border-[#DEDBD0]">
+        <div className="shrink-0 p-3.5 md:p-4 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] bg-white border-t border-[#DEDBD0]">
           <button
             type="button"
             onClick={() => onLogObservation(herb)}
