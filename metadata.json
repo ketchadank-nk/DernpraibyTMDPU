@@ -1,0 +1,6 @@
+{
+  "name": "เดินไพร (DernPrai) — คลังสมุนไพรและเส้นทางเดินป่า",
+  "description": "แอปพลิเคชันเดินป่า ศึกษาสมุนไพรไทย 2 โหมด พร้อมฐานข้อมูลเส้นทางธรรมชาติ คำนวณงบประมาณ และสมุดบันทึกภาคสนามแบบออฟไลน์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
